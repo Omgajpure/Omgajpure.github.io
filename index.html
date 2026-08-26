@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Gajpure | Java Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0a1628;--navy2:#112240;--navy3:#1a3a6e;--gold:#c9a84c;--gold2:#e8c97a;--white:#e8eaf0;--gray:#8892b0;}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'Segoe UI',sans-serif;line-height:1.6;}
+nav{position:fixed;top:0;width:100%;background:rgba(10,22,40,0.97);backdrop-filter:blur(10px);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:1000;border-bottom:1px solid rgba(201,168,76,0.2);}
+.logo{color:var(--gold);font-size:1.4rem;font-weight:700;letter-spacing:2px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:0.9rem;letter-spacing:1px;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+section{padding:5rem 10%;}
+#home{min-height:100vh;display:flex;align-items:center;padding-top:6rem;}
+.home-content{display:flex;align-items:center;gap:4rem;width:100%;}
+.home-text{flex:1;}
+.home-text .greeting{color:var(--gold);font-size:1rem;letter-spacing:3px;margin-bottom:1rem;}
+.home-text h1{font-size:3.5rem;font-weight:700;line-height:1.2;margin-bottom:1rem;}
+.home-text h1 span{color:var(--gold);}
+.home-text .subtitle{color:var(--gray);font-size:1.1rem;margin-bottom:1rem;}
+.home-text p{color:var(--gray);font-size:0.95rem;max-width:500px;margin-bottom:2rem;}
+.btn-group{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:var(--navy);padding:0.8rem 2rem;border:none;border-radius:4px;font-weight:700;cursor:pointer;text-decoration:none;font-size:0.9rem;letter-spacing:1px;transition:all 0.3s;display:inline-block;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--gold);padding:0.8rem 2rem;border:1px solid var(--gold);border-radius:4px;font-weight:600;cursor:pointer;text-decoration:none;font-size:0.9rem;letter-spacing:1px;transition:all 0.3s;display:inline-block;}
+.btn-outline:hover{background:rgba(201,168,76,0.1);transform:translateY(-2px);}
+.social-links{display:flex;gap:1.5rem;margin-top:1.5rem;}
+.social-links a{color:var(--gray);font-size:0.9rem;transition:color 0.3s;text-decoration:none;letter-spacing:1px;}
+.social-links a:hover{color:var(--gold);}
+.home-image{flex-shrink:0;}
+.profile-img{width:280px;height:280px;border-radius:50%;object-fit:cover;object-position:top center;border:3px solid var(--gold);box-shadow:0 0 40px rgba(201,168,76,0.25);}
+.section-title{text-align:center;margin-bottom:3rem;}
+.section-title h2{font-size:2rem;color:var(--white);margin-bottom:0.5rem;}
+.section-title .line{width:60px;height:3px;background:var(--gold);margin:0 auto;}
+#about{background:var(--navy2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.about-text p{color:var(--gray);margin-bottom:1rem;font-size:0.95rem;}
+.about-info{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.info-item span:first-child{color:var(--gold);font-size:0.75rem;letter-spacing:1px;display:block;margin-bottom:0.2rem;}
+.info-item span:last-child{color:var(--white);font-size:0.88rem;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.stat-card{background:var(--navy);padding:1.2rem;border-radius:8px;text-align:center;border:1px solid rgba(201,168,76,0.2);}
+.stat-card .number{font-size:1.8rem;font-weight:700;color:var(--gold);}
+.stat-card .label{color:var(--gray);font-size:0.75rem;margin-top:0.3rem;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;}
+.skill-card{background:var(--navy2);padding:1.5rem;border-radius:8px;border:1px solid rgba(201,168,76,0.15);transition:border-color 0.3s;}
+.skill-card:hover{border-color:var(--gold);}
+.skill-card h3{color:var(--gold);font-size:0.8rem;letter-spacing:1px;margin-bottom:1rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.skill-tag{background:rgba(201,168,76,0.1);color:var(--gold2);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem;border:1px solid rgba(201,168,76,0.2);}
+#experience{background:var(--navy2);}
+.timeline{position:relative;max-width:800px;margin:0 auto;}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(201,168,76,0.3);}
+.timeline-item{display:flex;justify-content:flex-end;padding-right:calc(50% + 2rem);margin-bottom:2rem;position:relative;}
+.timeline-item:nth-child(even){justify-content:flex-start;padding-right:0;padding-left:calc(50% + 2rem);}
+.timeline-dot{position:absolute;left:50%;transform:translateX(-50%);width:12px;height:12px;background:var(--gold);border-radius:50%;top:1.2rem;border:2px solid var(--navy);}
+.exp-card{background:var(--navy);padding:1.5rem;border-radius:8px;border:1px solid rgba(201,168,76,0.2);max-width:340px;width:100%;}
+.exp-card .date{color:var(--gold);font-size:0.75rem;letter-spacing:1px;margin-bottom:0.3rem;}
+.exp-card h3{color:var(--white);font-size:1rem;margin-bottom:0.2rem;}
+.exp-card .company{color:var(--gold2);font-size:0.85rem;margin-bottom:0.8rem;}
+.exp-card ul{color:var(--gray);font-size:0.83rem;padding-left:1rem;}
+.exp-card ul li{margin-bottom:0.4rem;}
+.tech-used{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.8rem;}
+.tech-badge{background:rgba(201,168,76,0.1);color:var(--gold);padding:0.2rem 0.6rem;border-radius:3px;font-size:0.72rem;border:1px solid rgba(201,168,76,0.15);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.project-card{background:var(--navy2);border-radius:8px;border:1px solid rgba(201,168,76,0.15);overflow:hidden;transition:transform 0.3s,border-color 0.3s;}
+.project-card:hover{transform:translateY(-5px);border-color:var(--gold);}
+.project-header{background:rgba(201,168,76,0.06);padding:1.2rem;border-bottom:1px solid rgba(201,168,76,0.15);}
+.project-header .icon{font-size:1.5rem;margin-bottom:0.5rem;}
+.project-header h3{color:var(--white);font-size:0.95rem;}
+.project-body{padding:1.2rem;}
+.project-body p{color:var(--gray);font-size:0.83rem;margin-bottom:1rem;line-height:1.6;}
+.project-tech{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;}
+.project-tech span{background:rgba(201,168,76,0.1);color:var(--gold2);padding:0.2rem 0.6rem;border-radius:3px;font-size:0.72rem;}
+.project-link{color:var(--gold);font-size:0.85rem;text-decoration:none;transition:color 0.3s;}
+.project-link:hover{color:var(--gold2);}
+#contact{background:var(--navy2);}
+.contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:900px;margin:0 auto;}
+.contact-info h3{color:var(--gold);font-size:1rem;letter-spacing:1px;margin-bottom:1.5rem;}
+.contact-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;}
+.contact-icon{color:var(--gold);font-size:1.1rem;min-width:20px;}
+.contact-item div span:first-child{color:var(--gray);font-size:0.75rem;letter-spacing:1px;display:block;}
+.contact-item div span:last-child{color:var(--white);font-size:0.88rem;}
+.contact-form{display:flex;flex-direction:column;gap:1rem;}
+.contact-form input,.contact-form textarea{background:var(--navy);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:0.8rem 1rem;color:var(--white);font-family:inherit;font-size:0.9rem;transition:border-color 0.3s;width:100%;}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold);}
+.contact-form textarea{height:120px;resize:vertical;}
+footer{background:var(--navy);text-align:center;padding:2rem;border-top:1px solid rgba(201,168,76,0.15);}
+footer p{color:var(--gray);font-size:0.85rem;}
+footer span{color:var(--gold);}
+
+/* ── Download Button ── */
+#download-btn{position:relative;overflow:hidden;}
+#download-btn .btn-text{transition:opacity 0.3s;}
+#download-btn .btn-progress{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0.5rem;opacity:0;transition:opacity 0.3s;}
+#download-btn.loading .btn-text{opacity:0;}
+#download-btn.loading .btn-progress{opacity:1;}
+.spinner{width:16px;height:16px;border:2px solid rgba(10,22,40,0.3);border-top-color:var(--navy);border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── Thank You Modal ── */
+#ty-modal{position:fixed;inset:0;background:rgba(5,12,25,0.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity 0.4s;}
+#ty-modal.show{opacity:1;pointer-events:all;}
+.ty-box{background:var(--navy2);border:1px solid rgba(201,168,76,0.35);border-radius:16px;padding:3rem 2.5rem;max-width:420px;width:90%;text-align:center;transform:translateY(30px) scale(0.95);transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);}
+#ty-modal.show .ty-box{transform:translateY(0) scale(1);}
+.ty-icon{font-size:3.5rem;margin-bottom:1rem;animation:bounce 0.8s 0.3s both;}
+@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ty-box h2{color:var(--gold);font-size:1.4rem;margin-bottom:0.8rem;letter-spacing:1px;}
+.ty-box p{color:var(--gray);font-size:0.92rem;line-height:1.7;margin-bottom:1.5rem;}
+.ty-box .highlight{color:var(--gold2);font-weight:600;}
+.ty-close{background:var(--gold);color:var(--navy);border:none;padding:0.6rem 2rem;border-radius:4px;font-weight:700;cursor:pointer;font-size:0.9rem;letter-spacing:1px;transition:background 0.3s;}
+.ty-close:hover{background:var(--gold2);}
+.ty-confetti{display:flex;justify-content:center;gap:0.4rem;margin-bottom:1rem;font-size:1.2rem;}
+
+/* ── Contact form states ── */
+.form-success{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.4);border-radius:8px;padding:1.2rem;text-align:center;color:var(--gold2);font-size:0.92rem;display:none;}
+.form-success.show{display:block;}
+.send-btn{background:var(--gold);color:var(--navy);padding:0.8rem 2rem;border:none;border-radius:4px;font-weight:700;cursor:pointer;font-size:0.9rem;letter-spacing:1px;transition:all 0.3s;width:100%;}
+.send-btn:hover{background:var(--gold2);}
+.send-btn:disabled{opacity:0.6;cursor:not-allowed;}
+
+@media(max-width:768px){
+.home-content{flex-direction:column-reverse;text-align:center;}
+.home-text h1{font-size:2.2rem;}
+.profile-img{width:200px;height:200px;}
+.about-grid,.contact-wrapper{grid-template-columns:1fr;}
+.timeline::before{left:1rem;}
+.timeline-item,.timeline-item:nth-child(even){justify-content:flex-start;padding-left:3rem;padding-right:0;}
+.timeline-dot{left:1rem;}
+section{padding:4rem 5%;}
+.nav-links{gap:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Thank You Modal -->
+<div id="ty-modal">
+  <div class="ty-box">
+    <div class="ty-confetti">🎉 ✨ 🎊</div>
+    <div class="ty-icon">📄</div>
+    <h2>Thank You!</h2>
+    <p>Thanks for downloading my resume!<br>
+    I hope it gives you a great picture of what I bring to the table.<br><br>
+    <span class="highlight">I'd love to connect</span> — feel free to reach out at<br>
+    <span class="highlight">omgajpure@gmail.com</span> or on LinkedIn!</p>
+    <button class="ty-close" onclick="closeModal()">Close ✕</button>
+  </div>
+</div>
+
+<nav>
+  <div class="logo">OG</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="home-content">
+    <div class="home-text">
+      <p class="greeting">HELLO, I'M</p>
+      <h1>Om <span>Gajpure</span></h1>
+      <p class="subtitle">Java Developer &amp; Micro Backend Engineer</p>
+      <p>Aspiring Java Full Stack Developer skilled in Spring Boot, Microservices, REST APIs and cloud-native solutions. Passionate about building efficient, scalable software with deep interest in GenAI and RAG systems.</p>
+      <div class="btn-group">
+        <button id="download-btn" class="btn-primary" onclick="handleDownload()">
+          <span class="btn-text">⬇ Download Resume</span>
+          <span class="btn-progress"><span class="spinner"></span> Preparing...</span>
+        </button>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/Omgajpure" target="_blank">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/om-gajpure" target="_blank">in LinkedIn</a>
+        <a href="mailto:omgajpure@gmail.com">✉ Email</a>
+      </div>
+    </div>
+    <div class="home-image">
+      <img src="om_image_2.jpeg" alt="Om Gajpure" class="profile-img">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title"><h2>About Me</h2><div class="line"></div></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Java Full Stack Developer with hands-on experience building production-grade REST APIs, Microservices architectures, and cloud-native backend systems. Proven track record delivering live applications with Spring Boot, Docker, and JWT-secured services.</p>
+      <p>I have working knowledge of Generative AI, Prompt Engineering, and Retrieval-Augmented Generation (RAG) systems with LLMs — a skill that sets me apart from typical backend developers.</p>
+      <p>Silver Medalist from DBATU with 7.9 CGPA, continuously learning emerging technologies to build better solutions.</p>
+      <div class="about-info">
+        <div class="info-item"><span>NAME</span><span>Om Gajpure</span></div>
+        <div class="info-item"><span>LOCATION</span><span>Pune, Maharashtra</span></div>
+        <div class="info-item"><span>EMAIL</span><span>omgajpure@gmail.com</span></div>
+        <div class="info-item"><span>DEGREE</span><span>B.Tech CSE – 7.9 CGPA</span></div>
+        <div class="info-item"><span>PHONE</span><span>+91 7559105371</span></div>
+        <div class="info-item"><span>STATUS</span><span>Open to Work</span></div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="number">2+</div><div class="label">Years Experience</div></div>
+      <div class="stat-card"><div class="number">4+</div><div class="label">Projects Built</div></div>
+      <div class="stat-card"><div class="number">10+</div><div class="label">Technologies</div></div>
+      <div class="stat-card"><div class="number">7.9</div><div class="label">CGPA Silver Medal</div></div>
+      <div class="stat-card"><div class="number">2</div><div class="label">Certifications</div></div>
+      <div class="stat-card"><div class="number">40%</div><div class="label">Load Time Reduced</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-title"><h2>Skills</h2><div class="line"></div></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>PROGRAMMING LANGUAGES</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span><span class="skill-tag">SQL</span><span class="skill-tag">Basic GenAI</span><span class="skill-tag">LLM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>FRAMEWORKS & LIBRARIES</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring Security</span><span class="skill-tag">Microservices</span><span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>DATABASE</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">MySQL</span><span class="skill-tag">JPA / Hibernate</span><span class="skill-tag">SQL Optimization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>TOOLS & PLATFORMS</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Azure DevOps</span><span class="skill-tag">Git</span><span class="skill-tag">VS Code</span><span class="skill-tag">SoapUI</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>SECURITY</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">JWT</span><span class="skill-tag">OAuth2</span><span class="skill-tag">Role-Based Access Control</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>AI & PROMPT ENGINEERING</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">RAG Systems</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">LLM Integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-title"><h2>Experience</h2><div class="line"></div></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="date">JAN 2026 – JUL 2026</div>
+        <h3>Freelance Backend Developer</h3>
+        <div class="company">Nathe Software • Remote</div>
+        <ul>
+          <li>Designed and delivered scalable RESTful backend services</li>
+          <li>Optimized SQL performance and inter-service communication</li>
+          <li>Implemented CI/CD pipelines using Azure DevOps</li>
+          <li>Orchestrated containerized workloads with Kubernetes</li>
+        </ul>
+        <div class="tech-used">
+          <span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">Kubernetes</span><span class="tech-badge">Azure DevOps</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="date">FEB 2025 – DEC 2025</div>
+        <h3>Software Developer</h3>
+        <div class="company">Softronix Pvt. Limited • On-site, Nagpur</div>
+        <ul>
+          <li>Built Microservices backend for University Library Management System</li>
+          <li>Deployed REST APIs for push notifications &amp; payment gateway</li>
+          <li>Implemented JWT + OAuth2 role-based access control</li>
+          <li>Achieved 40% reduction in application load times</li>
+        </ul>
+        <div class="tech-used">
+          <span class="tech-badge">Java</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">MySQL</span><span class="tech-badge">JWT</span><span class="tech-badge">Docker</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title"><h2>Projects</h2><div class="line"></div></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-header"><div class="icon">📚</div><h3>Library Management System</h3></div>
+      <div class="project-body">
+        <p>Microservices-based University Library Management System with JWT & OAuth2 role-based access control integrated with MySQL.</p>
+        <div class="project-tech"><span>Java</span><span>Spring Boot</span><span>JWT</span><span>MySQL</span><span>Docker</span></div>
+        <a href="https://github.com/Omgajpure/library-management-system" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header"><div class="icon">🔔</div><h3>Notification & Payment API</h3></div>
+      <div class="project-body">
+        <p>Production-grade REST APIs for push notifications and payment gateway integration designed for high-availability Android applications.</p>
+        <div class="project-tech"><span>Spring Boot</span><span>REST APIs</span><span>MySQL</span><span>JWT</span></div>
+        <a href="https://github.com/Omgajpure/notification-payment-api" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header"><div class="icon">🤖</div><h3>RAG GenAI Assistant</h3></div>
+      <div class="project-body">
+        <p>Retrieval-Augmented Generation AI Assistant with LLM integration and prompt engineering for accurate context-aware responses.</p>
+        <div class="project-tech"><span>Java</span><span>LLM</span><span>Prompt Engineering</span><span>MySQL</span></div>
+        <a href="https://github.com/Omgajpure/rag-genai-assistant" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header"><div class="icon">👨‍💼</div><h3>Employee Task Management</h3></div>
+      <div class="project-body">
+        <p>Microservices task management with email notifications, Docker containerization, Kubernetes orchestration and Azure DevOps CI/CD pipeline.</p>
+        <div class="project-tech"><span>Spring Boot</span><span>Docker</span><span>Kubernetes</span><span>Azure DevOps</span></div>
+        <a href="https://github.com/Omgajpure/employee-task-management" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title"><h2>Contact</h2><div class="line"></div></div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>LET'S WORK TOGETHER</h3>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div><span>EMAIL</span><span>omgajpure@gmail.com</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><span>LOCATION</span><span>Pune, Maharashtra, India</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><span>PHONE</span><span>+91 7559105371</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div><span>LINKEDIN</span><span><a href="https://www.linkedin.com/in/om-gajpure" target="_blank" style="color:var(--gold2);text-decoration:none;">linkedin.com/in/om-gajpure</a></span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⌥</div>
+        <div><span>GITHUB</span><span><a href="https://github.com/Omgajpure" target="_blank" style="color:var(--gold2);text-decoration:none;">github.com/Omgajpure</a></span></div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/moeqajqz" method="POST" onsubmit="handleFormSubmit(event)">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="send-btn" id="send-btn">Send Message ✉</button>
+      </form>
+      <div class="form-success" id="form-success">
+        ✅ <strong>Message sent!</strong> Thanks for reaching out — I'll get back to you soon!
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; Built by <span>Om Gajpure</span> • Java Developer &amp; Backend Engineer</p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;">© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+// ── Resume Download with animation + thank you modal ──
+function handleDownload() {
+  const btn = document.getElementById('download-btn');
+  if (btn.classList.contains('loading')) return;
+
+  btn.classList.add('loading');
+
+  setTimeout(() => {
+    // Trigger actual download
+    const a = document.createElement('a');
+    a.href = 'Om_Gajpure_Resume.pdf';
+    a.download = 'Om_Gajpure_Resume.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Reset button
+    btn.classList.remove('loading');
+
+    // Show thank you modal after brief delay
+    setTimeout(() => {
+      document.getElementById('ty-modal').classList.add('show');
+    }, 600);
+  }, 1800);
+}
+
+function closeModal() {
+  document.getElementById('ty-modal').classList.remove('show');
+}
+
+// Close modal on backdrop click
+document.getElementById('ty-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── Contact form via Formspree (no page reload) ──
+async function handleFormSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('send-btn');
+  const successMsg = document.getElementById('form-success');
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.style.display = 'none';
+      successMsg.classList.add('show');
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Send Message ✉';
+      alert('Something went wrong. Please try again or email directly.');
+    }
+  } catch {
+    btn.disabled = false;
+    btn.textContent = 'Send Message ✉';
+    alert('Network error. Please email me directly at omgajpure@gmail.com');
+  }
+}
+</script>
+</body>
+</html>
